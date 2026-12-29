@@ -3,7 +3,7 @@ use color_eyre::Result;
 use elephantine::config::Config;
 use elephantine::Listener;
 use std::{
-    io::{stdin, stdout, BufReader},
+    io::{stdin, stdout},
     path::PathBuf,
 };
 
@@ -33,9 +33,7 @@ fn main() -> Result<()> {
         Config::from(args.config)
     };
 
-    let input = BufReader::new(stdin());
-    let mut output = stdout();
-    Listener::new(config).listen(input, &mut output)
+    Listener::new(config).listen(stdin().lock(), &mut stdout())
 }
 
 fn default_config_file() -> String {
